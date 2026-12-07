@@ -1,62 +1,51 @@
 (() => {
   "use strict";
 
-  const LOGICAL_W = 960;
-  const LOGICAL_H = 560;
   const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const SECTORS = [
+  const STATIONS = [
     {
       id: "nus",
       num: "01",
-      code: "NUS HQ",
-      shortTitle: "NUS CS + Finance",
-      sub: "Double Degree · Leadership",
-      x: 165,
-      y: 165,
-      color: "#d8ff42",
-      org: "National University of Singapore · 2026–2030",
+      pillLabel: "01 NUS",
+      mapLabel: "NUS CS + Fin",
+      nx: 0.18,
+      ny: 0.34,
+      mnx: 0.28,
+      mny: 0.24,
+      kicker: "01 / NATIONAL UNIVERSITY OF SINGAPORE",
       title: "B.Sc. Computer Science + B.B.A. Finance",
       summary:
-        "Pursuing a double degree at NUS (Residential College 4), pairing core computer science systems depth with quantitative finance and product leadership.",
-      metrics: [
-        { value: "ML Lead", label: "NUS FinTech Society" },
-        { value: "Exec", label: "NUS Product Management" },
-      ],
+        "Double-degree undergraduate at NUS (2026–2030, Residential College 4), pairing systems & ML engineering with quantitative finance and product leadership.",
       bullets: [
-        "Machine Learning Tech Lead at NUS FinTech Society — co-leading the Instant Checkout Credit Engine research team.",
-        "Curriculum Executive at NUS Product Management and programme member at NUS C-Innovators.",
-        "Targeting Singapore Machine Learning Engineer, Software Engineer, and Forward Deployed Engineer roles.",
+        "ML Tech Lead at NUS FinTech Society — co-leading credit-risk modeling research.",
+        "Curriculum Executive at NUS Product Management & member of NUS C-Innovators.",
+        "Targeting Singapore ML Engineer, Software Engineer, and Forward Deployed Engineer roles.",
       ],
-      stack: ["NUS Computing", "NUS Business (Finance)", "RC4", "Singapore GMT+8"],
+      stack: "NUS Computing · NUS Business (Finance) · RC4 · Singapore GMT+8",
       links: [
-        { label: "GitHub Profile ↗", url: "https://github.com/Evannoshy", primary: true },
+        { label: "GitHub ↗", url: "https://github.com/Evannoshy", primary: true },
         { label: "LinkedIn ↗", url: "https://www.linkedin.com/in/evan-tan-3b0b59323" },
       ],
     },
     {
       id: "credit",
       num: "02",
-      code: "CREDIT ENGINE",
-      shortTitle: "Credit Risk ML",
-      sub: "XGBoost + DistilBERT",
-      x: 470,
-      y: 120,
-      color: "#00f2fe",
-      org: "NUS FinTech Society · Tabular Track Tech Lead",
+      pillLabel: "02 Credit",
+      mapLabel: "Credit Engine",
+      nx: 0.39,
+      ny: 0.25,
+      mnx: 0.7,
+      mny: 0.31,
+      kicker: "02 / NUS FINTECH SOCIETY · TABULAR LEAD",
       title: "Instant Checkout Credit Engine",
       summary:
         "Research prototype comparing calibrated structured-data and borrower-text credit-risk models on historical LendingClub loans toward checkout score fusion.",
-      metrics: [
-        { value: "Dual Track", label: "Tabular + Borrower Text" },
-        { value: "Platt Cal.", label: "OOF Score Exports" },
-      ],
       bullets: [
-        "Implemented executable preprocessing, constant/logistic/XGBoost baselines, and calibration comparisons.",
-        "Paired tabular credit features with TF-IDF and DistilBERT borrower-text representations.",
-        "Built reproducible tests, configs, and versioned out-of-fold score handoffs across tracks.",
+        "Built reproducible preprocessing, constant/logistic/XGBoost baselines, and Platt calibration.",
+        "Compared tabular baselines against TF-IDF and DistilBERT borrower-text models with versioned OOF score exports.",
       ],
-      stack: ["Python", "XGBoost", "DistilBERT", "TF-IDF", "Scikit-learn", "Jupyter"],
+      stack: "Python · XGBoost · DistilBERT · TF-IDF · Scikit-learn",
       links: [
         {
           label: "View Repo ↗",
@@ -68,29 +57,24 @@
     {
       id: "rsaf",
       num: "03",
-      code: "RSAF · RAiD",
-      shortTitle: "RSAF / RAiD",
-      sub: "FDE + SWE Internships",
-      x: 780,
-      y: 165,
-      color: "#d8ff42",
-      org: "Republic of Singapore Air Force (RAiD) · Oct 2025 – Jun 2026",
-      title: "Forward Deployed & Software Engineer Intern",
+      pillLabel: "03 RSAF",
+      mapLabel: "RSAF · RAiD",
+      nx: 0.61,
+      ny: 0.42,
+      mnx: 0.34,
+      mny: 0.48,
+      kicker: "03 / RSAF RAiD · OCT 2025 – JUN 2026",
+      title: "Forward Deployed & SWE Intern",
       summary:
-        "Shipped production agentic data pipelines in Palantir Foundry and governed React + Dataverse operational apps under strict enterprise constraints.",
-      metrics: [
-        { value: "1,600+", label: "Records Protected" },
-        { value: "174", label: "Geospatial Polygons" },
-      ],
+        "Delivered agentic Foundry data pipelines and governed React + Dataverse operational platforms for mission and training workflows.",
       bullets: [
-        "Built agentic PDF-to-ontology pipelines (PySpark, Claude, GPT Vision, PyMuPDF, turf.js) achieving 84% first-pass recovery on bulk Spark remediation.",
-        "Eliminated LLM data-corruption cascades with defensive idempotency across 1,600+ automated records.",
-        "Shipped BoldFace React/TypeScript + Dataverse training/audit platform for 100+ personnel and prototyped a CPU-only ATC assistant with Faster-Whisper + Qwen 2.5.",
+        "Protected 1,600+ automated mission records via defensive idempotency and recovered 174 geospatial polygons (84% first-pass recovery) using PySpark, Claude & GPT Vision.",
+        "Built BoldFace React/TypeScript + Dataverse training/audit apps for 100+ personnel and prototyped a CPU-only Faster-Whisper + Qwen 2.5 ATC tool.",
       ],
-      stack: ["Palantir Foundry", "PySpark", "React", "TypeScript", "Dataverse", "Faster-Whisper"],
+      stack: "Palantir Foundry · PySpark · React · TypeScript · Dataverse · Faster-Whisper",
       links: [
         {
-          label: "RSAF Course Booking Repo ↗",
+          label: "Course Booking Repo ↗",
           url: "https://github.com/Evannoshy/rsaf-course-booking",
           primary: true,
         },
@@ -100,182 +84,129 @@
     {
       id: "flyrank",
       num: "04",
-      code: "FLYRANK.AI",
-      shortTitle: "10x.ai / FlyRank.AI",
-      sub: "ML Engineer Intern",
-      x: 775,
-      y: 410,
-      color: "#ffb020",
-      org: "10x.ai / FlyRank.AI · Jun – Aug 2026",
+      pillLabel: "04 FlyRank",
+      mapLabel: "FlyRank.AI",
+      nx: 0.81,
+      ny: 0.28,
+      mnx: 0.72,
+      mny: 0.62,
+      kicker: "04 / 10X.AI · FLYRANK.AI · JUN – AUG 2026",
       title: "Machine Learning Engineer Intern",
       summary:
-        "Engineered ML-driven SEO optimization pipelines and predictive growth models grounded in decision-first problem framing.",
-      metrics: [
-        { value: "7 Weeks", label: "Applied ML Capstone" },
-        { value: "SEO ML", label: "Predictive Pipelines" },
-      ],
+        "Built ML-driven SEO optimization pipelines and predictive models for organic search discoverability.",
       bullets: [
-        "Built predictive modeling workflows for search discoverability and organic growth.",
-        "Defined strict units of analysis, operational actions, and false-positive cost trade-offs prior to modeling.",
+        "Completed a 7-week applied ML capstone grounded in strict problem framing: unit of analysis, operational action, and false-positive risk.",
       ],
-      stack: ["Python", "Scikit-learn", "Feature Engineering", "Search Intelligence", "SQL"],
+      stack: "Python · Scikit-learn · Feature Engineering · Search Intelligence · SQL",
       links: [{ label: "Download Résumé ↓", url: "Evan_Tan_Resume.pdf", primary: true, download: true }],
     },
     {
       id: "systems",
       num: "05",
-      code: "SHIPPED SYSTEMS",
-      shortTitle: "Shipped Systems",
-      sub: "OCR · Next.js · Robotics",
-      x: 470,
-      y: 430,
-      color: "#00f2fe",
-      org: "Public Engineering Repositories",
-      title: "Full-Stack & Applied AI Systems",
+      pillLabel: "05 Systems",
+      mapLabel: "Systems & Contact",
+      nx: 0.5,
+      ny: 0.69,
+      mnx: 0.44,
+      mny: 0.76,
+      kicker: "05 / SHIPPED SYSTEMS & CONTACT",
+      title: "OCR, Full-Stack & Embedded",
       summary:
-        "End-to-end shipped repositories spanning Vision-Language OCR pipelines, production Next.js apps, and reinforcement-learning robotics simulation.",
-      metrics: [
-        { value: "6+", label: "Flagship Public Repos" },
-        { value: "2 Live", label: "Vercel Production Apps" },
-      ],
+        "End-to-end shipped repositories plus IDEATE 2026 hardware engineering — and direct contact links for Singapore ML & SWE opportunities.",
       bullets: [
-        "QuestionSorter: FastAPI + OpenCV + Tesseract + Moondream2 VLM pipeline sorting SEAB O-Level A-Math questions.",
-        "EduGrid & BaseCase Learning: Deployed Next.js + TypeScript web apps with interactive Python logic quiz runner and Vitest suite.",
-        "Maze-Solving Robot: Differential-drive Python simulator with wall-sensing control and tabular Q-learning helpers.",
+        "QuestionSorter: FastAPI + OpenCV + Tesseract + Moondream2 VLM exam question classifier.",
+        "EduGrid & BaseCase Learning: Deployed Next.js + TypeScript web apps; Maze-Solving Robot RL simulator; ESP32 + FreeRTOS LiDAR aid (100 Hz, 6.5+ h uptime).",
       ],
-      stack: ["FastAPI", "PyTorch", "Moondream2", "Next.js", "TypeScript", "Docker"],
-      links: [
-        { label: "QuestionSorter ↗", url: "https://github.com/Evannoshy/QuestionSorter", primary: true },
-        { label: "EduGrid Live ↗", url: "https://edu-grid-steel.vercel.app" },
-        { label: "BaseCase Live ↗", url: "https://basecase-learning-website.vercel.app" },
-        { label: "Maze Robot ↗", url: "https://github.com/Evannoshy/maze-solving-robot" },
-      ],
-    },
-    {
-      id: "uplink",
-      num: "06",
-      code: "IDEATE & UPLINK",
-      shortTitle: "Hardware & Contact",
-      sub: "ESP32 + Direct Uplink",
-      x: 165,
-      y: 400,
-      color: "#d8ff42",
-      org: "IDEATE 2026 & Direct Recruiter Uplink",
-      title: "Embedded Navigation Aid & Contact",
-      summary:
-        "Built an ESP32 + FreeRTOS navigation aid for visually impaired users under tight power budgets — plus direct recruiter contact links.",
-      metrics: [
-        { value: "100 Hz", label: "Sensor Fusion Loop" },
-        { value: "6.5+ h", label: "Uptime @ 150 mA" },
-      ],
-      bullets: [
-        "Fused MPU6050 IMU + TFMini LiDAR over I2C/UART with complementary filtering on FreeRTOS.",
-        "Ready to discuss Singapore SWE, ML Engineer, or Forward Deployed Engineer internships and roles.",
-      ],
-      stack: ["ESP32", "FreeRTOS", "I2C / UART", "Sensor Fusion", "evan_tan@u.nus.edu"],
+      stack: "FastAPI · PyTorch · Next.js · TypeScript · ESP32 · evan_tan@u.nus.edu",
       links: [
         { label: "Email Evan ↗", url: "mailto:evan_tan@u.nus.edu", primary: true },
         { label: "Copy Email", copyEmail: "evan_tan@u.nus.edu" },
-        { label: "Download Résumé ↓", url: "Evan_Tan_Resume.pdf", download: true },
+        { label: "QuestionSorter ↗", url: "https://github.com/Evannoshy/QuestionSorter" },
+        { label: "EduGrid Live ↗", url: "https://edu-grid-steel.vercel.app" },
+        { label: "BaseCase Live ↗", url: "https://basecase-learning-website.vercel.app" },
       ],
     },
   ];
 
-  const PACKETS = [
-    { id: 1, x: 315, y: 142, collected: false },
-    { id: 2, x: 625, y: 140, collected: false },
-    { id: 3, x: 785, y: 285, collected: false },
-    { id: 4, x: 625, y: 422, collected: false },
-    { id: 5, x: 315, y: 416, collected: false },
-    { id: 6, x: 165, y: 282, collected: false },
-    { id: 7, x: 380, y: 278, collected: false },
-    { id: 8, x: 565, y: 278, collected: false },
-  ];
-
-  const LINKS_GRAPH = [
+  const EDGES = [
     [0, 1],
     [1, 2],
     [2, 3],
-    [3, 4],
-    [4, 5],
-    [5, 0],
     [0, 4],
-    [1, 4],
     [2, 4],
+    [3, 4],
   ];
 
-  // State
   const state = {
-    mode: "mission",
-    activeSectorId: "nus",
-    scanned: new Set(["nus"]),
-    xp: 100,
-    audioEnabled: false,
-    rover: {
-      x: SECTORS[0].x,
-      y: SECTORS[0].y,
+    mode: "map",
+    activeId: null,
+    visited: new Set(),
+    width: window.innerWidth,
+    height: window.innerHeight,
+    dpr: Math.min(window.devicePixelRatio || 1, 2),
+    glider: {
+      x: 0,
+      y: 0,
       vx: 0,
       vy: 0,
-      angle: 0,
+      angle: -0.35,
       target: null,
+      targetStationId: null,
     },
+    trail: [],
     keys: new Set(),
-    particles: [],
-    pulsePhase: 0,
-    audioCtx: null,
+    hoveredId: null,
+    pulse: 0,
   };
 
   // DOM refs
-  const bootOverlay = document.getElementById("boot-overlay");
-  const btnLaunch = document.getElementById("btn-launch-mission");
-  const btnSkipClassic = document.getElementById("btn-skip-classic");
-  const btnModeMission = document.getElementById("btn-mode-mission");
-  const btnModeDossier = document.getElementById("btn-mode-dossier");
-  const btnBackToGame = document.getElementById("btn-back-to-game");
-  const btnAudioToggle = document.getElementById("btn-audio-toggle");
-  const missionView = document.getElementById("mission-view");
+  const introOverlay = document.getElementById("intro-overlay");
+  const btnExploreMap = document.getElementById("btn-explore-map");
+  const btnIntroClassic = document.getElementById("btn-intro-classic");
+  const btnToggleView = document.getElementById("btn-toggle-view");
+  const btnBackMap = document.getElementById("btn-back-map");
+  const btnBrandHome = document.getElementById("btn-brand-home");
+  const mapView = document.getElementById("map-view");
   const dossierView = document.getElementById("dossier-view");
-  const sectorButtonsEl = document.getElementById("sector-buttons");
-  const intelKickerEl = document.getElementById("intel-kicker");
-  const intelStatusEl = document.getElementById("intel-status");
-  const intelBodyEl = document.getElementById("intel-body");
-  const hudSectorsEl = document.getElementById("hud-sectors");
-  const hudPacketsEl = document.getElementById("hud-packets");
-  const hudXpEl = document.getElementById("hud-xp");
-  const hudClearanceEl = document.getElementById("hud-clearance");
-  const clearanceBannerEl = document.getElementById("clearance-banner");
-  const roverCoordsEl = document.getElementById("rover-coords");
-  const radarPromptEl = document.getElementById("radar-prompt");
-  const canvas = document.getElementById("mission-canvas");
+  const canvas = document.getElementById("world-canvas");
   const ctx = canvas.getContext("2d");
-  const terminalOutput = document.getElementById("terminal-output");
-  const terminalForm = document.getElementById("terminal-form");
-  const terminalInput = document.getElementById("terminal-input");
+  const stationPillsEl = document.getElementById("station-pills");
+  const stationCardEl = document.getElementById("station-card");
+  const stationCardContentEl = document.getElementById("station-card-content");
+  const btnCloseCard = document.getElementById("btn-close-card");
   const copyToast = document.getElementById("copy-toast");
 
-  function playBeep(freq, duration = 0.08, type = "triangle", gainVal = 0.04) {
-    if (!state.audioEnabled) return;
-    try {
-      if (!state.audioCtx) {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        state.audioCtx = new AudioCtx();
+  function getStationPos(st) {
+    const isMobile = state.width <= 760;
+    const xRatio = isMobile ? st.mnx : st.nx;
+    const yRatio = isMobile ? st.mny : st.ny;
+    return {
+      x: xRatio * state.width,
+      y: yRatio * state.height,
+    };
+  }
+
+  function resizeCanvas() {
+    state.width = window.innerWidth;
+    state.height = window.innerHeight;
+    state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(state.width * state.dpr);
+    canvas.height = Math.floor(state.height * state.dpr);
+    ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    if (state.activeId) {
+      const active = STATIONS.find((s) => s.id === state.activeId);
+      if (active) {
+        const pos = getStationPos(active);
+        state.glider.x = pos.x;
+        state.glider.y = pos.y;
       }
-      if (state.audioCtx.state === "suspended") {
-        state.audioCtx.resume();
-      }
-      const osc = state.audioCtx.createOscillator();
-      const gain = state.audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(gainVal, state.audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(state.audioCtx.destination);
-      osc.start();
-      osc.stop(state.audioCtx.currentTime + duration);
-    } catch (_) {
-      // Ignore audio failures
+    } else if (!state.glider.x && !state.glider.y) {
+      const start = getStationPos(STATIONS[0]);
+      state.glider.x = start.x;
+      state.glider.y = start.y;
+    } else {
+      state.glider.x = Math.max(24, Math.min(state.width - 24, state.glider.x));
+      state.glider.y = Math.max(72, Math.min(state.height - 90, state.glider.y));
     }
   }
 
@@ -301,240 +232,83 @@
 
   function setMode(mode) {
     state.mode = mode;
-    const isMission = mode === "mission";
-    missionView.hidden = !isMission;
-    dossierView.hidden = isMission;
-    btnModeMission.classList.toggle("is-active", isMission);
-    btnModeDossier.classList.toggle("is-active", !isMission);
-    btnModeMission.setAttribute("aria-pressed", String(isMission));
-    btnModeDossier.setAttribute("aria-pressed", String(!isMission));
+    const isMap = mode === "map";
+    mapView.hidden = !isMap;
+    dossierView.hidden = isMap;
+    btnToggleView.classList.toggle("is-active", !isMap);
+    btnToggleView.setAttribute("aria-pressed", String(!isMap));
+    btnToggleView.textContent = isMap ? "Classic View" : "Interactive Map";
+    if (isMap) {
+      resizeCanvas();
+    }
   }
 
-  function closeBootOverlay(targetMode) {
-    bootOverlay.hidden = true;
-    setMode(targetMode);
-    playBeep(520, 0.09);
-  }
-
-  function appendTerminalLine(html) {
-    const line = document.createElement("div");
-    line.className = "term-line";
-    line.innerHTML = html;
-    terminalOutput.appendChild(line);
-    terminalOutput.scrollTop = terminalOutput.scrollHeight;
-  }
-
-  function renderSectorButtons() {
-    sectorButtonsEl.innerHTML = "";
-    SECTORS.forEach((sec) => {
+  function renderPills() {
+    stationPillsEl.innerHTML = "";
+    STATIONS.forEach((st) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      const isActive = state.activeSectorId === sec.id;
-      const isScanned = state.scanned.has(sec.id);
-      btn.className = `sector-btn${isActive ? " is-active" : ""}${isScanned ? " is-scanned" : ""}`;
-      btn.innerHTML = `
-        <div class="sector-btn-top">
-          <span>${sec.num} // ${sec.code}</span>
-          <span class="sector-btn-state">${isScanned ? "SCANNED" : "UNSCANNED"}</span>
-        </div>
-        <span class="sector-btn-title">${sec.shortTitle}</span>
-        <span class="sector-btn-sub">${sec.sub}</span>
-      `;
-      btn.addEventListener("click", () => navigateToSector(sec.id));
-      sectorButtonsEl.appendChild(btn);
+      const isActive = state.activeId === st.id;
+      const isVisited = state.visited.has(st.id);
+      btn.className = `station-pill${isActive ? " is-active" : ""}${isVisited ? " is-visited" : ""}`;
+      btn.innerHTML = `<span class="pill-dot" aria-hidden="true"></span><span>${st.pillLabel}</span>`;
+      btn.addEventListener("click", () => selectStation(st.id));
+      stationPillsEl.appendChild(btn);
     });
   }
 
-  function renderIntelPanel(sec) {
-    intelKickerEl.textContent = `SECTOR ${sec.num} // ${sec.code}`;
-    intelStatusEl.textContent = state.scanned.has(sec.id) ? "SCANNED" : "LOCKED";
+  function openStationCard(st) {
+    state.activeId = st.id;
+    state.visited.add(st.id);
 
-    const metricsHtml = sec.metrics
-      .map(
-        (m) => `
-        <div class="intel-metric-box">
-          <strong>${m.value}</strong>
-          <span>${m.label}</span>
-        </div>`
-      )
-      .join("");
-
-    const bulletsHtml = sec.bullets.map((b) => `<li>${b}</li>`).join("");
-    const stackHtml = sec.stack.map((s) => `<span>${s}</span>`).join("");
-    const linksHtml = sec.links
+    const bulletsHtml = st.bullets.map((b) => `<li>${b}</li>`).join("");
+    const linksHtml = st.links
       .map((l) => {
         if (l.copyEmail) {
-          return `<button type="button" class="cta cta--ghost cta--sm" data-copy-email="${l.copyEmail}">${l.label}</button>`;
+          return `<button type="button" class="btn-ghost" data-copy-email="${l.copyEmail}">${l.label}</button>`;
         }
         const dl = l.download ? " download" : "";
-        const external = l.url.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
-        const cls = l.primary ? "cta cta--lime cta--sm" : "cta cta--ghost cta--sm";
-        return `<a class="${cls}" href="${l.url}"${dl}${external}>${l.label}</a>`;
+        const ext = l.url.startsWith("http") ? ' target="_blank" rel="noopener noreferrer"' : "";
+        const cls = l.primary ? "btn-primary" : "btn-ghost";
+        return `<a class="${cls}" href="${l.url}"${dl}${ext}>${l.label}</a>`;
       })
       .join("");
 
-    intelBodyEl.innerHTML = `
-      <div>
-        <div class="intel-org">${sec.org}</div>
-        <h2 class="intel-title">${sec.title}</h2>
-      </div>
-      <p class="intel-summary">${sec.summary}</p>
-      <div class="intel-metrics">${metricsHtml}</div>
-      <ul class="intel-bullets">${bulletsHtml}</ul>
-      <div class="stack-pills">${stackHtml}</div>
-      <div class="intel-links">${linksHtml}</div>
+    stationCardContentEl.innerHTML = `
+      <div class="card-kicker">${st.kicker}</div>
+      <h2 class="card-title">${st.title}</h2>
+      <p class="card-summary">${st.summary}</p>
+      <ul class="card-bullets">${bulletsHtml}</ul>
+      <div class="card-stack">${st.stack}</div>
+      <div class="card-actions">${linksHtml}</div>
     `;
+
+    stationCardEl.hidden = false;
+    renderPills();
   }
 
-  function updateHud() {
-    const scannedCount = state.scanned.size;
-    const packetsCollected = PACKETS.filter((p) => p.collected).length;
-    hudSectorsEl.textContent = `${scannedCount} / ${SECTORS.length}`;
-    hudPacketsEl.textContent = `${packetsCollected} / ${PACKETS.length}`;
-    hudXpEl.textContent = `${state.xp} XP`;
-
-    if (scannedCount === SECTORS.length) {
-      hudClearanceEl.textContent = "CLEARANCE GRANTED // ALL SECTORS VERIFIED";
-      hudClearanceEl.classList.remove("accent-amber");
-      hudClearanceEl.classList.add("accent-lime");
-      clearanceBannerEl.hidden = false;
-    } else {
-      hudClearanceEl.textContent = `RECON ACTIVE — ${SECTORS.length - scannedCount} SECTOR(S) REMAINING`;
-    }
+  function closeStationCard() {
+    state.activeId = null;
+    stationCardEl.hidden = true;
+    renderPills();
   }
 
-  function dockAtSector(sec, silent = false) {
-    const newlyScanned = !state.scanned.has(sec.id);
-    state.activeSectorId = sec.id;
-    state.scanned.add(sec.id);
-    if (newlyScanned) {
-      state.xp += 150;
-      spawnBurst(sec.x, sec.y, sec.color, 18);
-      if (!silent) {
-        playBeep(660, 0.11, "sine");
-        appendTerminalLine(
-          `<span class="accent-lime">[SCAN]</span> Docked at <code>${sec.num} // ${sec.code}</code> (+150 XP) — ${sec.title}`
-        );
-      }
-    }
-    radarPromptEl.textContent = `DOCKED AT ${sec.num} // ${sec.code}`;
-    renderSectorButtons();
-    renderIntelPanel(sec);
-    updateHud();
-  }
-
-  function navigateToSector(sectorId) {
-    const sec = SECTORS.find((s) => s.id === sectorId);
-    if (!sec) return;
-    state.rover.target = { x: sec.x, y: sec.y, sectorId: sec.id };
-    radarPromptEl.textContent = `AUTOPILOT ENGAGED → ${sec.num} // ${sec.code}`;
-    playBeep(420, 0.06);
+  function selectStation(id) {
+    const st = STATIONS.find((s) => s.id === id);
+    if (!st) return;
+    const pos = getStationPos(st);
+    state.glider.target = { x: pos.x, y: pos.y };
+    state.glider.targetStationId = st.id;
     if (REDUCED_MOTION) {
-      state.rover.x = sec.x;
-      state.rover.y = sec.y;
-      state.rover.target = null;
+      state.glider.x = pos.x;
+      state.glider.y = pos.y;
+      state.glider.target = null;
     }
-    dockAtSector(sec);
-  }
-
-  function spawnBurst(x, y, color, count) {
-    if (REDUCED_MOTION) return;
-    for (let i = 0; i < count; i += 1) {
-      const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-      const spd = 1.2 + Math.random() * 2.6;
-      state.particles.push({
-        x,
-        y,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd,
-        life: 1,
-        color,
-      });
-    }
-  }
-
-  function runTerminalCommand(raw) {
-    const cmd = raw.trim();
-    if (!cmd) return;
-    appendTerminalLine(`<span class="accent-lime">evan@nus-sg:~$</span> ${cmd.replace(/</g, "&lt;")}`);
-
-    const lower = cmd.toLowerCase();
-    if (lower === "help") {
-      appendTerminalLine(
-        `Commands: <code>whoami</code>, <code>experience</code>, <code>projects</code>, <code>skills</code>, <code>goto 1..6</code>, <code>scanall</code>, <code>contact</code>, <code>resume</code>, <code>classic</code>, <code>clear</code>`
-      );
-      return;
-    }
-    if (lower === "whoami") {
-      appendTerminalLine(
-        `<strong>Evan Tan</strong> — NUS B.Sc. Computer Science + B.B.A. Finance (2026–2030) · Singapore (GMT+8) · ML Tech Lead @ NUS FinTech Society.`
-      );
-      return;
-    }
-    if (lower === "experience") {
-      appendTerminalLine(
-        `1) <code>10x.ai / FlyRank.AI</code> (ML Intern, Jun–Aug 2026) · 2) <code>RSAF RAiD</code> (FDE Intern, Oct 2025–Jun 2026) · 3) <code>RSAF RAiD</code> (SWE Intern, Jan–Jun 2026).`
-      );
-      return;
-    }
-    if (lower === "projects") {
-      appendTerminalLine(
-        `Flagships: <code>instant-checkout-credit-engine</code> · <code>QuestionSorter</code> · <code>EduGrid</code> · <code>basecase-learning-website</code> · <code>rsaf-course-booking</code> · <code>maze-solving-robot</code>.`
-      );
-      return;
-    }
-    if (lower === "skills") {
-      appendTerminalLine(
-        `Stack: <code>Python</code>, <code>TypeScript</code>, <code>PyTorch</code>, <code>XGBoost</code>, <code>DistilBERT</code>, <code>FastAPI</code>, <code>Next.js</code>, <code>React</code>, <code>Palantir Foundry</code>, <code>PySpark</code>, <code>Docker</code>.`
-      );
-      return;
-    }
-    if (lower === "contact") {
-      appendTerminalLine(
-        `Email: <code>evan_tan@u.nus.edu</code> · GitHub: <code>github.com/Evannoshy</code> · LinkedIn: <code>linkedin.com/in/evan-tan-3b0b59323</code>`
-      );
-      copyEmail("evan_tan@u.nus.edu");
-      return;
-    }
-    if (lower === "resume") {
-      appendTerminalLine(`Opening <code>Evan_Tan_Resume.pdf</code>...`);
-      window.open("Evan_Tan_Resume.pdf", "_blank", "noopener,noreferrer");
-      return;
-    }
-    if (lower === "classic") {
-      setMode("dossier");
-      return;
-    }
-    if (lower === "clear") {
-      terminalOutput.innerHTML = "";
-      return;
-    }
-    if (lower === "scanall") {
-      SECTORS.forEach((s) => {
-        if (!state.scanned.has(s.id)) {
-          state.scanned.add(s.id);
-          state.xp += 150;
-        }
-      });
-      renderSectorButtons();
-      updateHud();
-      appendTerminalLine(
-        `<span class="accent-lime">[CLEARANCE GRANTED]</span> All 6 sectors verified. Recruiter Fast-Track unlocked.`
-      );
-      playBeep(740, 0.14, "sine");
-      return;
-    }
-    const gotoMatch = lower.match(/^goto\s+([1-6])$/);
-    if (gotoMatch) {
-      const idx = Number(gotoMatch[1]) - 1;
-      navigateToSector(SECTORS[idx].id);
-      return;
-    }
-    appendTerminalLine(`Unknown command <code>${cmd.replace(/</g, "&lt;")}</code>. Type <code>help</code>.`);
+    openStationCard(st);
   }
 
   function stepPhysics() {
-    const r = state.rover;
+    const g = state.glider;
     let ax = 0;
     let ay = 0;
 
@@ -544,314 +318,265 @@
     if (state.keys.has("ArrowRight") || state.keys.has("d") || state.keys.has("D")) ax += 1;
 
     if (ax !== 0 || ay !== 0) {
-      r.target = null;
+      g.target = null;
+      g.targetStationId = null;
       const len = Math.hypot(ax, ay);
-      r.vx += (ax / len) * 0.72;
-      r.vy += (ay / len) * 0.72;
-      radarPromptEl.textContent = "MANUAL FLIGHT // PILOT TO ANY SECTOR";
-    } else if (r.target) {
-      const dx = r.target.x - r.x;
-      const dy = r.target.y - r.y;
+      g.vx += (ax / len) * 0.72;
+      g.vy += (ay / len) * 0.72;
+    } else if (g.target) {
+      const dx = g.target.x - g.x;
+      const dy = g.target.y - g.y;
       const dist = Math.hypot(dx, dy);
-      if (dist < 6) {
-        r.x = r.target.x;
-        r.y = r.target.y;
-        r.vx *= 0.4;
-        r.vy *= 0.4;
-        r.target = null;
+      if (dist < 5) {
+        g.x = g.target.x;
+        g.y = g.target.y;
+        g.vx *= 0.35;
+        g.vy *= 0.35;
+        g.target = null;
       } else {
-        const speed = Math.min(6.4, dist * 0.12);
-        r.vx = (dx / dist) * speed;
-        r.vy = (dy / dist) * speed;
+        const speed = Math.min(8.5, Math.max(1.8, dist * 0.11));
+        g.vx = (dx / dist) * speed;
+        g.vy = (dy / dist) * speed;
       }
     }
 
-    r.vx *= 0.86;
-    r.vy *= 0.86;
-    r.x = Math.max(32, Math.min(LOGICAL_W - 32, r.x + r.vx));
-    r.y = Math.max(32, Math.min(LOGICAL_H - 32, r.y + r.vy));
+    g.vx *= 0.88;
+    g.vy *= 0.88;
+    g.x = Math.max(24, Math.min(state.width - 24, g.x + g.vx));
+    g.y = Math.max(72, Math.min(state.height - 90, g.y + g.vy));
 
-    if (Math.hypot(r.vx, r.vy) > 0.35) {
-      r.angle = Math.atan2(r.vy, r.vx);
-      if (!REDUCED_MOTION && Math.random() < 0.45) {
-        state.particles.push({
-          x: r.x - Math.cos(r.angle) * 14,
-          y: r.y - Math.sin(r.angle) * 14,
-          vx: -Math.cos(r.angle) * 0.8 + (Math.random() - 0.5) * 0.6,
-          vy: -Math.sin(r.angle) * 0.8 + (Math.random() - 0.5) * 0.6,
-          life: 0.7,
-          color: "#00f2fe",
-        });
+    const speed = Math.hypot(g.vx, g.vy);
+    if (speed > 0.35) {
+      g.angle = Math.atan2(g.vy, g.vx);
+      if (!REDUCED_MOTION) {
+        state.trail.push({ x: g.x, y: g.y, life: 1 });
+        if (state.trail.length > 26) state.trail.shift();
       }
     }
 
-    // Check packet collection
-    PACKETS.forEach((pkt) => {
-      if (!pkt.collected && Math.hypot(pkt.x - r.x, pkt.y - r.y) < 26) {
-        pkt.collected = true;
-        state.xp += 125;
-        spawnBurst(pkt.x, pkt.y, "#00f2fe", 14);
-        playBeep(880, 0.08, "triangle");
-        appendTerminalLine(
-          `<span class="accent-cyan">[PACKET]</span> Telemetry packet #${pkt.id} collected (+125 XP).`
-        );
-        updateHud();
-      }
+    state.trail = state.trail.filter((pt) => {
+      pt.life -= 0.04;
+      return pt.life > 0;
     });
 
-    // Check sector proximity docking (when driving manually)
-    if (!r.target && (Math.abs(r.vx) > 0.2 || Math.abs(r.vy) > 0.2)) {
-      for (const sec of SECTORS) {
-        if (Math.hypot(sec.x - r.x, sec.y - r.y) < 34 && state.activeSectorId !== sec.id) {
-          dockAtSector(sec);
+    // Auto-open when manually flying into a station
+    if (!g.target && speed > 0.2) {
+      for (const st of STATIONS) {
+        const pos = getStationPos(st);
+        if (Math.hypot(pos.x - g.x, pos.y - g.y) < 34 && state.activeId !== st.id) {
+          openStationCard(st);
           break;
         }
       }
     }
-
-    // Update particles
-    state.particles = state.particles.filter((p) => {
-      p.x += p.vx;
-      p.y += p.vy;
-      p.life -= 0.035;
-      return p.life > 0;
-    });
-
-    roverCoordsEl.textContent = `POS (${Math.round(r.x)}, ${Math.round(r.y)})`;
   }
 
   function drawScene() {
-    state.pulsePhase += REDUCED_MOTION ? 0 : 0.04;
-    ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+    state.pulse += REDUCED_MOTION ? 0 : 0.03;
+    ctx.clearRect(0, 0, state.width, state.height);
 
-    // Background grid
-    ctx.fillStyle = "#070b11";
-    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    // Calm dark backdrop
+    ctx.fillStyle = "#0a0c10";
+    ctx.fillRect(0, 0, state.width, state.height);
 
-    ctx.strokeStyle = "rgba(35, 50, 72, 0.45)";
+    // Subtle dot grid
+    ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
+    const step = 44;
+    for (let x = step / 2; x < state.width; x += step) {
+      for (let y = step / 2; y < state.height; y += step) {
+        ctx.fillRect(x, y, 1.2, 1.2);
+      }
+    }
+
+    // Minimalist constellation lines
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.09)";
     ctx.lineWidth = 1;
-    for (let x = 0; x <= LOGICAL_W; x += 40) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, LOGICAL_H);
-      ctx.stroke();
-    }
-    for (let y = 0; y <= LOGICAL_H; y += 40) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(LOGICAL_W, y);
-      ctx.stroke();
-    }
-
-    // Radar range circles
-    ctx.save();
-    ctx.translate(LOGICAL_W / 2, LOGICAL_H / 2);
-    [130, 240, 360].forEach((rad) => {
-      ctx.beginPath();
-      ctx.arc(0, 0, rad, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(0, 242, 254, 0.1)";
-      ctx.setLineDash([5, 6]);
-      ctx.stroke();
-    });
-    ctx.restore();
-    ctx.setLineDash([]);
-
-    // Flight corridors
-    ctx.lineWidth = 1.6;
-    LINKS_GRAPH.forEach(([aIdx, bIdx]) => {
-      const a = SECTORS[aIdx];
-      const b = SECTORS[bIdx];
+    EDGES.forEach(([aIdx, bIdx]) => {
+      const a = getStationPos(STATIONS[aIdx]);
+      const b = getStationPos(STATIONS[bIdx]);
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
-      ctx.strokeStyle = "rgba(125, 211, 252, 0.16)";
       ctx.stroke();
     });
 
-    // Target line if autopilot active
-    if (state.rover.target) {
+    // Subtle autopilot guide line
+    if (state.glider.target) {
       ctx.beginPath();
-      ctx.moveTo(state.rover.x, state.rover.y);
-      ctx.lineTo(state.rover.target.x, state.rover.target.y);
-      ctx.strokeStyle = "rgba(216, 255, 66, 0.55)";
-      ctx.setLineDash([6, 6]);
+      ctx.moveTo(state.glider.x, state.glider.y);
+      ctx.lineTo(state.glider.target.x, state.glider.target.y);
+      ctx.strokeStyle = "rgba(216, 255, 66, 0.35)";
+      ctx.setLineDash([4, 6]);
       ctx.stroke();
       ctx.setLineDash([]);
     }
 
-    // Telemetry packets
-    PACKETS.forEach((pkt) => {
-      if (pkt.collected) return;
-      const bob = REDUCED_MOTION ? 0 : Math.sin(state.pulsePhase * 1.4 + pkt.id) * 3;
-      ctx.save();
-      ctx.translate(pkt.x, pkt.y + bob);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillStyle = "rgba(0, 242, 254, 0.25)";
-      ctx.strokeStyle = "#00f2fe";
-      ctx.lineWidth = 1.8;
-      ctx.fillRect(-6, -6, 12, 12);
-      ctx.strokeRect(-6, -6, 12, 12);
-      ctx.restore();
-    });
+    // Glider trail
+    if (state.trail.length > 1) {
+      for (let i = 1; i < state.trail.length; i += 1) {
+        const p0 = state.trail[i - 1];
+        const p1 = state.trail[i];
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = `rgba(216, 255, 66, ${p1.life * 0.35})`;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+      }
+    }
 
-    // Sector Nodes
-    SECTORS.forEach((sec) => {
-      const isActive = state.activeSectorId === sec.id;
-      const isScanned = state.scanned.has(sec.id);
-      const pulse = REDUCED_MOTION ? 0 : Math.sin(state.pulsePhase + Number(sec.num)) * 4;
+    // Stations
+    STATIONS.forEach((st, idx) => {
+      const pos = getStationPos(st);
+      const isActive = state.activeId === st.id;
+      const isVisited = state.visited.has(st.id);
+      const isHovered = state.hoveredId === st.id;
+      const halo = REDUCED_MOTION ? 0 : Math.sin(state.pulse + idx * 1.1) * 3;
 
-      // Outer ring
+      // Soft outer ring
       ctx.beginPath();
-      ctx.arc(sec.x, sec.y, isActive ? 32 + pulse * 0.6 : 26, 0, Math.PI * 2);
-      ctx.strokeStyle = isActive ? sec.color : isScanned ? "rgba(216,255,66,0.45)" : "rgba(148,163,184,0.35)";
-      ctx.lineWidth = isActive ? 2.4 : 1.4;
+      ctx.arc(pos.x, pos.y, isActive || isHovered ? 24 + halo * 0.5 : 19, 0, Math.PI * 2);
+      ctx.strokeStyle = isActive
+        ? "rgba(216, 255, 66, 0.75)"
+        : isHovered
+          ? "rgba(255, 255, 255, 0.45)"
+          : isVisited
+            ? "rgba(216, 255, 66, 0.3)"
+            : "rgba(255, 255, 255, 0.14)";
+      ctx.lineWidth = isActive ? 1.8 : 1;
       ctx.stroke();
 
-      // Core node
+      // Core circle
       ctx.beginPath();
-      ctx.arc(sec.x, sec.y, 17, 0, Math.PI * 2);
-      ctx.fillStyle = isActive ? sec.color : "#101826";
+      ctx.arc(pos.x, pos.y, 11, 0, Math.PI * 2);
+      ctx.fillStyle = isActive ? "#d8ff42" : "#121620";
       ctx.fill();
-      ctx.strokeStyle = sec.color;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = isActive || isVisited ? "#d8ff42" : "rgba(248, 250, 252, 0.5)";
+      ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      // Sector number inside node
-      ctx.fillStyle = isActive ? "#090c12" : "#f8fafc";
-      ctx.font = "700 12px 'JetBrains Mono', monospace";
+      // Station number above
+      ctx.font = "500 10px 'JetBrains Mono', monospace";
+      ctx.fillStyle = isActive ? "#d8ff42" : "rgba(148, 163, 184, 0.85)";
       ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(sec.num, sec.x, sec.y);
+      ctx.textBaseline = "bottom";
+      ctx.fillText(st.num, pos.x, pos.y - 25);
 
-      // Label plate below
-      ctx.fillStyle = "#0b111c";
-      ctx.strokeStyle = isActive ? sec.color : "rgba(148,163,184,0.28)";
-      ctx.lineWidth = 1;
-      const label = `${sec.code}`;
-      const labelW = ctx.measureText(label).width + 18;
-      ctx.beginPath();
-      ctx.roundRect(sec.x - labelW / 2, sec.y + 34, labelW, 22, 5);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = isActive ? sec.color : "#e2e8f0";
-      ctx.font = "700 11px 'JetBrains Mono', monospace";
-      ctx.fillText(label, sec.x, sec.y + 45);
+      // Station label below
+      ctx.font = isActive ? "600 13px 'Space Grotesk', sans-serif" : "500 12.5px 'Space Grotesk', sans-serif";
+      ctx.fillStyle = isActive ? "#f8fafc" : "rgba(226, 232, 240, 0.86)";
+      ctx.textBaseline = "top";
+      ctx.fillText(st.mapLabel, pos.x, pos.y + 27);
     });
 
-    // Particles
-    state.particles.forEach((p) => {
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    });
-    ctx.globalAlpha = 1;
-
-    // Recon Probe / Rover
-    const rv = state.rover;
+    // Minimal triangular glider
+    const g = state.glider;
     ctx.save();
-    ctx.translate(rv.x, rv.y);
-    ctx.rotate(rv.angle);
+    ctx.translate(g.x, g.y);
+    ctx.rotate(g.angle);
 
-    // Glow halo
     ctx.beginPath();
-    ctx.arc(0, 0, 18, 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(216, 255, 66, 0.16)";
-    ctx.fill();
-
-    // Delta ship body
-    ctx.beginPath();
-    ctx.moveTo(15, 0);
-    ctx.lineTo(-11, -10);
-    ctx.lineTo(-6, 0);
-    ctx.lineTo(-11, 10);
+    ctx.moveTo(11, 0);
+    ctx.lineTo(-8, -6.5);
+    ctx.lineTo(-4.5, 0);
+    ctx.lineTo(-8, 6.5);
     ctx.closePath();
     ctx.fillStyle = "#d8ff42";
     ctx.fill();
-    ctx.strokeStyle = "#090c12";
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
     ctx.restore();
   }
 
   function loop() {
-    if (state.mode === "mission") {
+    if (state.mode === "map") {
       stepPhysics();
       drawScene();
     }
     window.requestAnimationFrame(loop);
   }
 
-  // Event listeners
-  btnLaunch.addEventListener("click", () => closeBootOverlay("mission"));
-  btnSkipClassic.addEventListener("click", () => closeBootOverlay("dossier"));
-  btnModeMission.addEventListener("click", () => {
-    bootOverlay.hidden = true;
-    setMode("mission");
+  // Event wiring
+  btnExploreMap.addEventListener("click", () => {
+    introOverlay.hidden = true;
+    setMode("map");
   });
-  btnModeDossier.addEventListener("click", () => {
-    bootOverlay.hidden = true;
+
+  btnIntroClassic.addEventListener("click", () => {
+    introOverlay.hidden = true;
     setMode("dossier");
   });
-  btnBackToGame.addEventListener("click", () => setMode("mission"));
 
-  btnAudioToggle.addEventListener("click", () => {
-    state.audioEnabled = !state.audioEnabled;
-    btnAudioToggle.setAttribute("aria-pressed", String(state.audioEnabled));
-    btnAudioToggle.textContent = state.audioEnabled ? "🔊 SFX ON" : "🔇 SFX OFF";
-    if (state.audioEnabled) playBeep(580, 0.08);
+  btnToggleView.addEventListener("click", () => {
+    introOverlay.hidden = true;
+    setMode(state.mode === "map" ? "dossier" : "map");
   });
+
+  btnBackMap.addEventListener("click", () => setMode("map"));
+
+  btnBrandHome.addEventListener("click", () => {
+    introOverlay.hidden = true;
+    setMode("map");
+    closeStationCard();
+  });
+
+  btnCloseCard.addEventListener("click", closeStationCard);
 
   document.addEventListener("click", (e) => {
     const copyBtn = e.target.closest("[data-copy-email]");
     if (copyBtn) {
       copyEmail(copyBtn.getAttribute("data-copy-email"));
     }
-    const chip = e.target.closest("[data-cmd]");
-    if (chip) {
-      runTerminalCommand(chip.getAttribute("data-cmd"));
-    }
   });
 
-  terminalForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    runTerminalCommand(terminalInput.value);
-    terminalInput.value = "";
+  canvas.addEventListener("mousemove", (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
+    let found = null;
+    for (const st of STATIONS) {
+      const pos = getStationPos(st);
+      if (Math.hypot(pos.x - cx, pos.y - cy) < 34) {
+        found = st.id;
+        break;
+      }
+    }
+    state.hoveredId = found;
+    canvas.style.cursor = found ? "pointer" : "crosshair";
   });
 
   canvas.addEventListener("click", (e) => {
     const rect = canvas.getBoundingClientRect();
-    const scaleX = LOGICAL_W / rect.width;
-    const scaleY = LOGICAL_H / rect.height;
-    const cx = (e.clientX - rect.left) * scaleX;
-    const cy = (e.clientY - rect.top) * scaleY;
+    const cx = e.clientX - rect.left;
+    const cy = e.clientY - rect.top;
 
-    // Check if user clicked near a sector node
-    let clickedSector = null;
-    for (const sec of SECTORS) {
-      if (Math.hypot(sec.x - cx, sec.y - cy) < 42) {
-        clickedSector = sec;
-        break;
+    for (const st of STATIONS) {
+      const pos = getStationPos(st);
+      if (Math.hypot(pos.x - cx, pos.y - cy) < 36) {
+        selectStation(st.id);
+        return;
       }
     }
-    if (clickedSector) {
-      navigateToSector(clickedSector.id);
-    } else {
-      state.rover.target = { x: cx, y: cy, sectorId: null };
-      radarPromptEl.textContent = `MOVING TO (${Math.round(cx)}, ${Math.round(cy)})`;
-      playBeep(360, 0.05);
+
+    // Empty canvas click: glide there & close open card so map stays airy
+    state.glider.target = { x: cx, y: cy };
+    state.glider.targetStationId = null;
+    if (state.activeId) {
+      closeStationCard();
     }
   });
 
   window.addEventListener("keydown", (e) => {
-    if (!bootOverlay.hidden) {
-      if (e.key === "Escape") closeBootOverlay("mission");
+    if (!introOverlay.hidden) {
+      if (e.key === "Escape" || e.key === "Enter") {
+        introOverlay.hidden = true;
+        setMode("map");
+      }
       return;
     }
-    if (document.activeElement === terminalInput) return;
-    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key) && state.mode === "mission") {
+    if (e.key === "Escape" && !stationCardEl.hidden) {
+      closeStationCard();
+      return;
+    }
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key) && state.mode === "map") {
       e.preventDefault();
     }
     state.keys.add(e.key);
@@ -861,8 +586,11 @@
     state.keys.delete(e.key);
   });
 
-  // Initial render
-  dockAtSector(SECTORS[0], true);
+  window.addEventListener("resize", resizeCanvas);
+
+  // Initialize
+  resizeCanvas();
+  renderPills();
   drawScene();
   window.requestAnimationFrame(loop);
 })();

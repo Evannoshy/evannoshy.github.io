@@ -1,15 +1,14 @@
-# evannoshy.github.io — Evan Tan Interactive Mission Control
+# evannoshy.github.io — Evan Tan
 
 Live site: **[evannoshy.github.io](https://evannoshy.github.io/)**
 
-An interactive Cyber-Terminal & Mission Control portfolio built for **Evan Tan** (NUS Computer Science + Business Administration (Finance), Singapore) targeting **Machine Learning Engineer**, **Software Engineer**, and **Forward Deployed Engineer** roles.
+A minimalist interactive portfolio for **Evan Tan** (NUS Computer Science + Business Administration (Finance), Singapore) targeting **Machine Learning Engineer**, **Software Engineer**, and **Forward Deployed Engineer** roles.
 
-## Features
+## Design
 
-- **Playable Mission Control Radar (`game.js`):** Pilot a recon probe across 6 interactive sectors (`NUS HQ`, `CREDIT ENGINE`, `RSAF · RAiD`, `FLYRANK.AI`, `SHIPPED SYSTEMS`, `IDEATE & UPLINK`) via **WASD / Arrow keys**, **click-to-autopilot**, or **Sector Roster cards**, collecting telemetry packets to unlock Recruiter Fast-Track clearance.
-- **Interactive Cyber-Terminal:** Supports commands (`help`, `whoami`, `experience`, `projects`, `skills`, `goto 1..6`, `scanall`, `contact`, `resume`, `classic`, `clear`) and one-click command chips.
-- **Instant Classic Dossier Toggle:** One-click switch (including on the boot overlay) to a fast-scanning recruiter dossier with metrics, experience timeline, shipped projects, technical stack, and `Evan_Tan_Resume.pdf` download.
-- **Zero-Dependency Static Architecture:** Built with semantic HTML, CSS, and vanilla JavaScript + HTML5 Canvas for instant GitHub Pages deployment.
+- **Full-Viewport Interactive Constellation (`game.js`):** Pilot smoothly with **WASD / Arrow keys**, click anywhere on the canvas, or jump via the bottom navigation pill across 5 stations (`NUS CS + Fin`, `Credit Engine`, `RSAF · RAiD`, `FlyRank.AI`, `Systems & Contact`).
+- **On-Demand Slide-Over Cards:** Station details open cleanly on demand and close on `×`, `Esc`, or clicking open space.
+- **Classic View:** Instant switch to an airy recruiter layout with experience, featured repositories, stack, and `Evan_Tan_Resume.pdf` download.
 
 ## Run Locally
 

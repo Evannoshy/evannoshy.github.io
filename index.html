@@ -3,28 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Evan Tan — Mission Control // NUS CS + Finance · ML &amp; SWE</title>
+    <title>Evan Tan — NUS CS + Finance · ML &amp; Software Engineer</title>
     <meta
       name="description"
-      content="Interactive Cyber-Terminal & Mission Control portfolio for Evan Tan — NUS Computer Science & Business (Finance) student, ML Engineer, and Software Engineer in Singapore."
+      content="Minimalist interactive portfolio for Evan Tan — NUS Computer Science & Business (Finance) undergraduate, ML Engineer, and Software Engineer in Singapore."
     />
-    <meta name="theme-color" content="#090c12" />
-    <meta property="og:title" content="Evan Tan — Interactive Mission Control Portfolio" />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta property="og:title" content="Evan Tan — ML &amp; Software Engineer" />
     <meta
       property="og:description"
-      content="Pilot the Mission Control radar or switch to Classic Dossier to inspect Evan Tan's ML & SWE projects, NUS FinTech & RSAF RAiD experience, and resume."
+      content="Explore Evan Tan's interactive constellation map or switch to Classic View for projects, experience, and resume."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://evannoshy.github.io/" />
     <link rel="canonical" href="https://evannoshy.github.io/" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23090c12' stroke='%23d8ff42' stroke-width='6'/%3E%3Cpath d='M22 26h54v12H37v8h28v11H37v8h40v12H22z' fill='%23d8ff42'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a0c10' stroke='%23d8ff42' stroke-width='5'/%3E%3Cpath d='M23 26h54v12H38v8h28v11H38v8h39v12H23z' fill='%23d8ff42'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -33,41 +33,20 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    <!-- Persistent Top Recruiter Header -->
-    <header class="topbar">
-      <div class="topbar-brand">
-        <span class="brand-badge" aria-hidden="true">ET</span>
-        <div class="brand-meta">
-          <span class="brand-name">EVAN TAN <span class="accent-cyan">// NUS CS + FIN</span></span>
-          <span class="brand-status"><i class="pulse-dot" aria-hidden="true"></i> SG · GMT+8 · OPEN TO ML &amp; SWE ROLES</span>
-        </div>
-      </div>
+    <!-- Minimal Floating Header -->
+    <header class="floating-header">
+      <button id="btn-brand-home" type="button" class="brand-link" aria-label="Return to map overview">
+        <span class="brand-name">Evan Tan</span>
+        <span class="brand-sub">NUS CS + Finance · Singapore</span>
+      </button>
 
-      <nav class="mode-switch" aria-label="View mode">
-        <button
-          id="btn-mode-mission"
-          type="button"
-          class="mode-btn is-active"
-          aria-pressed="true"
-        >
-          ▶ PLAY MISSION
+      <nav class="header-links" aria-label="Primary actions">
+        <button id="btn-toggle-view" type="button" class="nav-pill" aria-pressed="false">
+          Classic View
         </button>
-        <button
-          id="btn-mode-dossier"
-          type="button"
-          class="mode-btn"
-          aria-pressed="false"
-        >
-          ☰ CLASSIC DOSSIER
-        </button>
-      </nav>
-
-      <div class="topbar-actions">
-        <a class="action-btn action-btn--primary" href="Evan_Tan_Resume.pdf" download>
-          ↓ RÉSUMÉ
-        </a>
+        <a class="nav-link" href="Evan_Tan_Resume.pdf" download>Résumé ↓</a>
         <a
-          class="action-btn"
+          class="nav-link"
           href="https://github.com/Evannoshy"
           target="_blank"
           rel="noopener noreferrer"
@@ -75,365 +54,217 @@
           GitHub ↗
         </a>
         <a
-          class="action-btn"
+          class="nav-link"
           href="https://www.linkedin.com/in/evan-tan-3b0b59323"
           target="_blank"
           rel="noopener noreferrer"
         >
           LinkedIn ↗
         </a>
-        <button
-          id="btn-audio-toggle"
-          type="button"
-          class="action-btn action-btn--icon"
-          aria-pressed="false"
-          title="Toggle synth audio effects"
-        >
-          🔇 SFX OFF
-        </button>
-      </div>
+      </nav>
     </header>
 
-    <!-- Boot / Title Overlay -->
-    <div id="boot-overlay" class="boot-overlay" role="dialog" aria-modal="true" aria-labelledby="boot-title">
-      <div class="boot-card">
-        <div class="boot-bar">
-          <span>EVAN.OS v2.6 // SINGAPORE_NODE</span>
-          <span class="boot-pill">BOOT SEQUENCE READY</span>
-        </div>
-
-        <div class="boot-terminal" id="boot-log" aria-live="polite">
-          <p><span class="log-ok">[OK]</span> Initializing NUS Double Degree profile (B.Sc. CS + B.B.A. Finance)...</p>
-          <p><span class="log-ok">[OK]</span> Loading field telemetry: RSAF RAiD · 10x.ai / FlyRank.AI · NUS FinTech Society</p>
-          <p><span class="log-ok">[OK]</span> Mounting 6 mission sectors + 8 telemetry packets on tactical radar</p>
-          <p><span class="log-info">[INFO]</span> Use <strong>WASD / Arrows</strong>, <strong>Click/Tap map</strong>, or <strong>Terminal commands</strong>. Recruiters can skip anytime.</p>
-        </div>
-
-        <h1 id="boot-title" class="boot-heading">
-          MISSION CONTROL:<br />
-          <span class="accent-lime">EVAN TAN</span>
-        </h1>
-        <p class="boot-sub">
-          Singapore NUS Computer Science &amp; Finance undergraduate building production AI pipelines,
-          calibrated ML engines, and full-stack software.
+    <!-- Minimal Borderless Intro Overlay -->
+    <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div class="intro-inner">
+        <p class="intro-eyebrow">SINGAPORE · NUS CS + FINANCE</p>
+        <h1 id="intro-title" class="intro-title">Evan Tan</h1>
+        <p class="intro-subtitle">
+          Machine Learning &amp; Software Engineer building reliable AI and full-stack systems.
         </p>
-
-        <div class="boot-cta-row">
-          <button id="btn-launch-mission" type="button" class="cta cta--lime">
-            ▶ LAUNCH MISSION CONTROL
+        <div class="intro-actions">
+          <button id="btn-explore-map" type="button" class="btn-primary">
+            Explore Map →
           </button>
-          <button id="btn-skip-classic" type="button" class="cta cta--ghost">
-            ☰ SKIP TO CLASSIC PORTFOLIO
+          <button id="btn-intro-classic" type="button" class="btn-ghost">
+            Classic View
           </button>
         </div>
       </div>
     </div>
 
     <main id="main-content">
-      <!-- ==================== PLAYABLE MISSION CONTROL VIEW ==================== -->
-      <section id="mission-view" class="mission-view" aria-label="Interactive Mission Control">
-        <!-- Mission HUD Strip -->
-        <div class="hud-strip">
-          <div class="hud-stat">
-            <span class="hud-label">SECTORS SCANNED</span>
-            <strong id="hud-sectors" class="hud-value">1 / 6</strong>
-          </div>
-          <div class="hud-stat">
-            <span class="hud-label">PACKETS COLLECTED</span>
-            <strong id="hud-packets" class="hud-value">0 / 8</strong>
-          </div>
-          <div class="hud-stat">
-            <span class="hud-label">RECON XP</span>
-            <strong id="hud-xp" class="hud-value accent-cyan">100 XP</strong>
-          </div>
-          <div class="hud-stat hud-stat--wide">
-            <span class="hud-label">CLEARANCE STATUS</span>
-            <strong id="hud-clearance" class="hud-value accent-amber">RECON ACTIVE — SCAN ALL 6 SECTORS</strong>
-          </div>
-          <div class="hud-controls-hint">
-            <span>WASD / ARROWS</span> · <span>CLICK MAP</span> · <span>SELECT SECTOR</span>
-          </div>
+      <!-- ==================== FULL-VIEWPORT INTERACTIVE MAP ==================== -->
+      <section id="map-view" class="map-view" aria-label="Interactive portfolio map">
+        <canvas id="world-canvas" aria-label="Interactive constellation map of Evan Tan's experience and projects"></canvas>
+
+        <!-- On-Demand Slide-Over Detail Card (hidden by default) -->
+        <aside
+          id="station-card"
+          class="station-card"
+          hidden
+          aria-live="polite"
+          aria-label="Selected station details"
+        >
+          <button id="btn-close-card" type="button" class="card-close" aria-label="Close detail card">
+            ×
+          </button>
+          <div id="station-card-content" class="station-card-content"></div>
+        </aside>
+
+        <!-- Whisper-Quiet Bottom Navigation Pill -->
+        <div class="bottom-dock">
+          <nav id="station-pills" class="station-pills" aria-label="Map stations"></nav>
+          <p class="dock-hint">WASD / Arrows or click any node · Esc to close card</p>
         </div>
-
-        <!-- Celebration Banner (hidden until 6/6 sectors scanned) -->
-        <div id="clearance-banner" class="clearance-banner" hidden>
-          <div>
-            <span class="clearance-tag">CLEARANCE GRANTED // RECRUITER FAST-TRACK</span>
-            <p>All 6 mission sectors scanned. Ready for ML Engineer, Software Engineer, and Forward Deployed Engineer roles in Singapore.</p>
-          </div>
-          <div class="clearance-actions">
-            <a class="cta cta--lime cta--sm" href="Evan_Tan_Resume.pdf" download>↓ Download Résumé</a>
-            <button type="button" class="cta cta--ghost cta--sm" data-copy-email="evan_tan@u.nus.edu">Copy Email</button>
-          </div>
-        </div>
-
-        <!-- Main Arena Grid: Sector Roster + Canvas + Intel Panel -->
-        <div class="arena-grid">
-          <!-- Left / Top Sector Roster -->
-          <aside class="sector-roster" aria-label="Mission sectors">
-            <div class="panel-header">
-              <span>SECTOR ROSTER</span>
-              <span class="accent-cyan">AUTOPILOT</span>
-            </div>
-            <div id="sector-buttons" class="sector-buttons"></div>
-          </aside>
-
-          <!-- Center Tactical Radar Canvas -->
-          <div class="radar-stage">
-            <canvas id="mission-canvas" width="960" height="560" aria-label="Interactive Mission Control radar map"></canvas>
-            <div class="radar-overlay-bar">
-              <span id="rover-coords">POS (180, 280)</span>
-              <span id="radar-prompt">PILOT TO ANY SECTOR OR CLICK TO AUTOPILOT</span>
-            </div>
-            <!-- Touch D-Pad for mobile convenience -->
-            <div class="mobile-dpad" aria-label="Touch navigation hint">
-              <span>Tip: Tap anywhere on the radar or select a sector card to autopilot the probe.</span>
-            </div>
-          </div>
-
-          <!-- Right Mission Intel Panel -->
-          <aside class="intel-panel" aria-live="polite" aria-label="Sector mission intelligence">
-            <div class="panel-header">
-              <span id="intel-kicker">SECTOR 01 // NUS HQ</span>
-              <span id="intel-status" class="status-pill">SCANNED</span>
-            </div>
-            <div id="intel-body" class="intel-body"></div>
-          </aside>
-        </div>
-
-        <!-- Interactive Cyber-Terminal Bar -->
-        <section class="terminal-dock" aria-label="Interactive Cyber Terminal">
-          <div class="terminal-top">
-            <span class="terminal-title">CYBER-TERMINAL // TYPE A COMMAND OR CLICK A CHIP</span>
-            <div class="terminal-chips">
-              <button type="button" class="term-chip" data-cmd="help">help</button>
-              <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
-              <button type="button" class="term-chip" data-cmd="experience">experience</button>
-              <button type="button" class="term-chip" data-cmd="projects">projects</button>
-              <button type="button" class="term-chip" data-cmd="skills">skills</button>
-              <button type="button" class="term-chip" data-cmd="scanall">scanall</button>
-              <button type="button" class="term-chip" data-cmd="contact">contact</button>
-              <button type="button" class="term-chip" data-cmd="clear">clear</button>
-            </div>
-          </div>
-          <div id="terminal-output" class="terminal-output" aria-live="polite">
-            <div class="term-line"><span class="accent-lime">evan@nus-sg:~$</span> Welcome to Mission Control. Type <code>help</code> or <code>goto 2</code> to inspect a sector.</div>
-          </div>
-          <form id="terminal-form" class="terminal-input-row" autocomplete="off">
-            <label for="terminal-input" class="sr-only">Terminal command</label>
-            <span class="prompt-label" aria-hidden="true">evan@nus-sg:~$</span>
-            <input
-              id="terminal-input"
-              type="text"
-              placeholder="help, whoami, goto 3, projects, skills, contact, classic..."
-              spellcheck="false"
-            />
-            <button type="submit" class="term-run-btn">RUN ↵</button>
-          </form>
-        </section>
       </section>
 
-      <!-- ==================== CLASSIC DOSSIER VIEW ==================== -->
-      <section id="dossier-view" class="dossier-view" hidden aria-label="Classic Recruiter Dossier">
+      <!-- ==================== CLEAN CLASSIC VIEW ==================== -->
+      <section id="dossier-view" class="dossier-view" hidden aria-label="Classic recruiter portfolio">
         <div class="dossier-container">
-          <!-- Hero -->
-          <div class="dossier-hero">
-            <div>
-              <p class="eyebrow">SINGAPORE · GMT+8 · NATIONAL UNIVERSITY OF SINGAPORE</p>
-              <h1>Evan Tan</h1>
-              <p class="dossier-lead">
-                Computer Science &amp; Business Administration (Finance) double-degree undergraduate at NUS,
-                building reliable <strong>Machine Learning systems</strong>, <strong>AI pipelines</strong>,
-                and <strong>full-stack software</strong> that hold up outside the demo.
-              </p>
-              <div class="dossier-cta">
-                <a class="cta cta--lime" href="Evan_Tan_Resume.pdf" download>↓ Download Résumé (PDF)</a>
-                <button type="button" class="cta cta--ghost" data-copy-email="evan_tan@u.nus.edu">Copy Email (evan_tan@u.nus.edu)</button>
-                <button type="button" id="btn-back-to-game" class="cta cta--ghost">▶ Play Mission Control</button>
-              </div>
+          <header class="dossier-hero">
+            <p class="mono-eyebrow">SINGAPORE · GMT+8 · NATIONAL UNIVERSITY OF SINGAPORE</p>
+            <h1>Evan Tan</h1>
+            <p class="dossier-lead">
+              Computer Science &amp; Business Administration (Finance) undergraduate at NUS building
+              reliable <strong>Machine Learning pipelines</strong> and <strong>full-stack software</strong>
+              that hold up outside the demo.
+            </p>
+            <div class="dossier-actions">
+              <a class="btn-primary" href="Evan_Tan_Resume.pdf" download>Download Résumé ↓</a>
+              <button type="button" class="btn-ghost" data-copy-email="evan_tan@u.nus.edu">
+                Copy Email (evan_tan@u.nus.edu)
+              </button>
+              <button id="btn-back-map" type="button" class="btn-ghost">← Interactive Map</button>
             </div>
+          </header>
 
-            <div class="metrics-grid">
-              <div class="metric-card">
-                <strong>1,600+</strong>
-                <span>Automated mission records protected via idempotent Foundry edits</span>
-              </div>
-              <div class="metric-card">
-                <strong>174</strong>
-                <span>Validated geospatial polygons extracted &amp; recovered (84% first-pass)</span>
-              </div>
-              <div class="metric-card">
-                <strong>100+</strong>
-                <span>RSAF personnel served by governed React + Dataverse workflows</span>
-              </div>
-              <div class="metric-card">
-                <strong>100 Hz</strong>
-                <span>FreeRTOS embedded sensor fusion loop (6.5+ h uptime at 150 mA)</span>
-              </div>
-            </div>
-          </div>
+          <section class="dossier-block" aria-labelledby="exp-heading">
+            <p class="mono-eyebrow">01 / EXPERIENCE</p>
+            <h2 id="exp-heading">Selected Roles</h2>
 
-          <!-- Experience -->
-          <div class="dossier-section">
-            <div class="section-head">
-              <p class="eyebrow">01 // EXPERIENCE</p>
-              <h2>Production Engineering &amp; Applied ML</h2>
-            </div>
-            <div class="dossier-list">
-              <article class="dossier-card">
-                <div class="card-meta">
-                  <span>Jun — Aug 2026</span>
-                  <strong>10x.ai / FlyRank.AI</strong>
-                  <span class="role-tag">Machine Learning Engineer Intern</span>
+            <div class="hairline-list">
+              <article class="hairline-row">
+                <div class="row-date">Jun — Aug 2026</div>
+                <div class="row-main">
+                  <h3>10x.ai / FlyRank.AI <span>· Machine Learning Engineer Intern</span></h3>
+                  <p>Built ML-driven SEO optimization pipelines and completed a 7-week ML capstone grounded in decision-first problem framing, units of analysis, operational actions, and false-positive cost.</p>
                 </div>
-                <ul>
-                  <li>Built ML-driven SEO optimization pipelines and predictive models for organic search growth.</li>
-                  <li>Completed a 7-week ML capstone grounded in rigorous problem framing: units of analysis, operational actions, false-positive cost, and measurable business value.</li>
-                </ul>
               </article>
 
-              <article class="dossier-card">
-                <div class="card-meta">
-                  <span>Oct 2025 — Jun 2026</span>
-                  <strong>RSAF / RAiD</strong>
-                  <span class="role-tag">Forward Deployed Engineer Intern · Mission Data</span>
+              <article class="hairline-row">
+                <div class="row-date">Oct 2025 — Jun 2026</div>
+                <div class="row-main">
+                  <h3>RSAF / RAiD <span>· Forward Deployed Engineer Intern</span></h3>
+                  <p>Delivered agentic PDF-to-ontology pipelines in Palantir Foundry using PySpark, Claude, GPT Vision, PyMuPDF, and turf.js—protecting 1,600+ automated records with defensive idempotency and recovering 174 geospatial polygons (84% first-pass recovery).</p>
                 </div>
-                <ul>
-                  <li>Delivered agentic permit processing and multi-modal geospatial extraction pipelines inside Palantir Foundry using PySpark, Claude, GPT Vision, PyMuPDF, and turf.js.</li>
-                  <li>Protected 1,600+ automated records with defensive idempotency and recovered 174 geospatial polygons via bulk Spark remediation (84% first-pass recovery).</li>
-                </ul>
               </article>
 
-              <article class="dossier-card">
-                <div class="card-meta">
-                  <span>Jan — Jun 2026</span>
-                  <strong>RSAF / RAiD</strong>
-                  <span class="role-tag">Software Engineer Intern · Power Platform CoE</span>
+              <article class="hairline-row">
+                <div class="row-date">Jan — Jun 2026</div>
+                <div class="row-main">
+                  <h3>RSAF / RAiD <span>· Software Engineer Intern</span></h3>
+                  <p>Shipped governed React, TypeScript, and Dataverse platforms (BoldFace audit/approvals, resource allocation, flight routing) for 100+ personnel, and prototyped a CPU-only ATC decision-support tool with Faster-Whisper + Qwen 2.5.</p>
                 </div>
-                <ul>
-                  <li>Built React, TypeScript, and Dataverse applications for BoldFace training/audit approvals, resource allocation, and flight routing serving 100+ personnel.</li>
-                  <li>Prototyped a CPU-only ATC decision-support system using Faster-Whisper VAD/ASR and Qwen 2.5.</li>
-                </ul>
               </article>
             </div>
-          </div>
+          </section>
 
-          <!-- Selected Systems -->
-          <div class="dossier-section">
-            <div class="section-head">
-              <p class="eyebrow">02 // SELECTED REPOSITORIES &amp; SYSTEMS</p>
-              <h2>Shipped Codebases</h2>
-            </div>
-            <div class="projects-grid">
-              <article class="project-card">
-                <div class="project-top">
-                  <span class="project-tag">ML / FINTECH</span>
+          <section class="dossier-block" aria-labelledby="proj-heading">
+            <p class="mono-eyebrow">02 / SHIPPED SYSTEMS</p>
+            <h2 id="proj-heading">Featured Repositories</h2>
+
+            <div class="clean-grid">
+              <article class="clean-item">
+                <div class="item-head">
+                  <span>Applied ML</span>
                   <a href="https://github.com/Evannoshy/instant-checkout-credit-engine" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
                 <h3>Instant Checkout Credit Engine</h3>
-                <p>NUS FinTech Society research prototype comparing calibrated tabular (XGBoost, Logistic Regression + Platt calibration) and borrower-text (TF-IDF, DistilBERT) models on historical LendingClub loans with OOF score exports.</p>
-                <div class="stack-pills"><span>Python</span><span>XGBoost</span><span>DistilBERT</span><span>Scikit-learn</span></div>
+                <p>NUS FinTech Society research prototype comparing calibrated tabular (XGBoost, Logistic Regression + Platt calibration) and borrower-text (TF-IDF, DistilBERT) credit-risk models on LendingClub loans.</p>
+                <p class="item-stack">Python · XGBoost · DistilBERT · Scikit-learn</p>
               </article>
 
-              <article class="project-card">
-                <div class="project-top">
-                  <span class="project-tag">OCR / VISION-AI</span>
+              <article class="clean-item">
+                <div class="item-head">
+                  <span>OCR &amp; Vision-AI</span>
                   <a href="https://github.com/Evannoshy/QuestionSorter" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
-                <h3>QuestionSorter (Exam Scanner AI)</h3>
-                <p>FastAPI document intelligence pipeline combining OpenCV adaptive thresholding, Tesseract OCR bounding boxes, margin question segmentation, and a two-stage Moondream2 VLM syllabus classifier.</p>
-                <div class="stack-pills"><span>FastAPI</span><span>PyTorch</span><span>Moondream2</span><span>OpenCV</span><span>Docker</span></div>
+                <h3>QuestionSorter</h3>
+                <p>FastAPI pipeline combining OpenCV adaptive preprocessing, Tesseract OCR bounding boxes, question segmentation, and a two-stage Moondream2 VLM syllabus classifier.</p>
+                <p class="item-stack">FastAPI · PyTorch · Moondream2 · OpenCV · Docker</p>
               </article>
 
-              <article class="project-card">
-                <div class="project-top">
-                  <span class="project-tag">FULL-STACK</span>
-                  <div class="project-links">
+              <article class="clean-item">
+                <div class="item-head">
+                  <span>Full-Stack</span>
+                  <div>
                     <a href="https://edu-grid-steel.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a>
                     <a href="https://github.com/Evannoshy/EduGrid" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                   </div>
                 </div>
                 <h3>EduGrid</h3>
-                <p>Next.js 16 + React 19 + TypeScript educational platform with structured dashboard views, service modules, and API routes.</p>
-                <div class="stack-pills"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind</span></div>
+                <p>Next.js 16 + React 19 + TypeScript educational web platform with structured dashboard views, modular components, and API routes.</p>
+                <p class="item-stack">Next.js 16 · React 19 · TypeScript · Tailwind</p>
               </article>
 
-              <article class="project-card">
-                <div class="project-top">
-                  <span class="project-tag">EDTECH / FULL-STACK</span>
-                  <div class="project-links">
+              <article class="clean-item">
+                <div class="item-head">
+                  <span>EdTech</span>
+                  <div>
                     <a href="https://basecase-learning-website.vercel.app" target="_blank" rel="noopener noreferrer">Live ↗</a>
                     <a href="https://github.com/Evannoshy/basecase-learning-website" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                   </div>
                 </div>
                 <h3>BaseCase Learning</h3>
-                <p>Singapore coding-education platform built with Next.js 14, TypeScript, and Vitest featuring a browser-interactive Python logic quiz runner and config-driven architecture.</p>
-                <div class="stack-pills"><span>Next.js 14</span><span>TypeScript</span><span>Vitest</span><span>Tailwind</span></div>
+                <p>Next.js 14 + TypeScript Singapore coding-education platform featuring a browser-interactive Python logic quiz runner and Vitest suite.</p>
+                <p class="item-stack">Next.js 14 · TypeScript · Vitest · Tailwind</p>
               </article>
 
-              <article class="project-card">
-                <div class="project-top">
-                  <span class="project-tag">ENTERPRISE SWE</span>
+              <article class="clean-item">
+                <div class="item-head">
+                  <span>Enterprise SWE</span>
                   <a href="https://github.com/Evannoshy/rsaf-course-booking" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
                 <h3>RSAF Course Booking</h3>
-                <p>Power Apps Code App engineered with React, TypeScript, Vite, and Microsoft Fluent UI for structured operational course scheduling.</p>
-                <div class="stack-pills"><span>React</span><span>TypeScript</span><span>Vite</span><span>Fluent UI</span></div>
+                <p>Power Apps Code App built with React, TypeScript, Vite, and Microsoft Fluent UI for structured operational course scheduling.</p>
+                <p class="item-stack">React · TypeScript · Vite · Fluent UI</p>
               </article>
 
-              <article class="project-card">
-                <div class="project-top">
-                  <span class="project-tag">RL / SIMULATION</span>
+              <article class="clean-item">
+                <div class="item-head">
+                  <span>RL &amp; Embedded</span>
                   <a href="https://github.com/Evannoshy/maze-solving-robot" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                 </div>
-                <h3>Maze-Solving Robot</h3>
-                <p>Python differential-drive robot simulator implementing wheel kinematics, front-distance sensing, rule-based control, and tabular Q-learning helpers.</p>
-                <div class="stack-pills"><span>Python</span><span>Q-Learning</span><span>Simulation</span><span>Tkinter</span></div>
+                <h3>Maze-Solving Robot &amp; IDEATE 2026</h3>
+                <p>Differential-drive Python simulator with front-distance sensing and tabular Q-learning, alongside an ESP32 + FreeRTOS LiDAR navigation aid (100 Hz polling, 6.5+ h uptime at 150 mA).</p>
+                <p class="item-stack">Python · Q-Learning · ESP32 · FreeRTOS</p>
               </article>
             </div>
-          </div>
+          </section>
 
-          <!-- Education & Skills -->
-          <div class="dossier-two-col">
-            <div class="dossier-panel">
-              <p class="eyebrow">03 // EDUCATION &amp; NUS LEADERSHIP</p>
+          <section class="dossier-two-col" aria-label="Education and technical stack">
+            <div>
+              <p class="mono-eyebrow">03 / EDUCATION &amp; NUS</p>
               <h3>National University of Singapore</h3>
-              <p class="muted">B.Sc. Computer Science + B.B.A. Business Administration (Finance) · 2026 — 2030</p>
-              <ul class="clean-list">
-                <li><strong>ML Tech Lead</strong> — NUS FinTech Society</li>
-                <li><strong>Curriculum Executive</strong> — NUS Product Management</li>
-                <li><strong>Programme Member</strong> — NUS C-Innovators</li>
-                <li><strong>Resident</strong> — Residential College 4 (RC4)</li>
+              <p class="muted-line">B.Sc. Computer Science + B.B.A. Business Administration (Finance) · 2026–2030</p>
+              <ul class="simple-list">
+                <li>ML Tech Lead — NUS FinTech Society</li>
+                <li>Curriculum Executive — NUS Product Management</li>
+                <li>Programme Member — NUS C-Innovators</li>
+                <li>Resident — Residential College 4 (RC4)</li>
               </ul>
             </div>
 
-            <div class="dossier-panel">
-              <p class="eyebrow">04 // TECHNICAL STACK</p>
-              <div class="stack-group">
-                <span>Languages</span>
-                <p>Python · TypeScript · JavaScript · Go · SQL · HTML / CSS · VBA</p>
-              </div>
-              <div class="stack-group">
-                <span>AI / ML</span>
-                <p>PyTorch · XGBoost · Scikit-learn · Transformers · DistilBERT · Faster-Whisper · OCR · RAG</p>
-              </div>
-              <div class="stack-group">
-                <span>Platforms &amp; Infra</span>
-                <p>Palantir Foundry · PySpark · Next.js · React · FastAPI · Docker · Dataverse · CI/CD</p>
+            <div>
+              <p class="mono-eyebrow">04 / STACK</p>
+              <h3>Core Technologies</h3>
+              <div class="stack-lines">
+                <p><strong>Languages:</strong> Python, TypeScript, JavaScript, Go, SQL, HTML/CSS, VBA</p>
+                <p><strong>AI / ML:</strong> PyTorch, XGBoost, Scikit-learn, Transformers, DistilBERT, Faster-Whisper, OCR, RAG</p>
+                <p><strong>Platforms:</strong> Palantir Foundry, PySpark, Next.js, React, FastAPI, Docker, Dataverse, CI/CD</p>
               </div>
             </div>
-          </div>
+          </section>
 
-          <!-- Contact Footer -->
           <footer class="dossier-footer">
             <div>
-              <p class="eyebrow">05 // DIRECT CONTACT</p>
-              <h2>Let's build something reliable.</h2>
+              <p class="mono-eyebrow">05 / CONTACT</p>
+              <h2>evan_tan@u.nus.edu</h2>
             </div>
-            <div class="footer-links">
-              <a class="cta cta--lime" href="mailto:evan_tan@u.nus.edu">evan_tan@u.nus.edu ↗</a>
-              <a class="cta cta--ghost" href="https://evannoshy.github.io/evan-portfolio/" target="_blank" rel="noopener noreferrer">Editorial Portfolio ↗</a>
-              <a class="cta cta--ghost" href="https://github.com/Evannoshy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <div class="dossier-actions">
+              <a class="btn-primary" href="mailto:evan_tan@u.nus.edu">Send Email ↗</a>
+              <a class="btn-ghost" href="https://evannoshy.github.io/evan-portfolio/" target="_blank" rel="noopener noreferrer">Editorial Portfolio ↗</a>
             </div>
           </footer>
         </div>
